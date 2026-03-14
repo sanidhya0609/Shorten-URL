@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Not Found | Snip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="error-page">
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+
+    <main class="container">
+        <section class="card glass-effect result-card">
+            
+            <div class="error-icon">
+                <h1>404</h1>
+            </div>
+            
+            <h2>Link Not Found</h2>
+            <p class="subtitle">Oops! The short URL you are looking for doesn't exist.</p>
+            
+            <div class="actions">
+                <a href="{{ url_for('index') }}" class="btn primary-btn">Go to Homepage</a>
+            </div>
+
+        </section>
+    </main>
+
+</body>
+</html>

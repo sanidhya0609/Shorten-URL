@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snip | Premium URL Shortener</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+    
+    <main class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">✂</span>
+                <h1>Snip</h1>
+            </div>
+            <p class="subtitle">Shorten your links with elegance.</p>
+        </header>
+
+        <section class="card glass-effect">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <ul class="flashes">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('index') }}" method="POST" class="url-form">
+                <div class="input-group">
+                    <input type="url" name="url" placeholder="Paste your long URL here..." required autocomplete="off">
+                    <button type="submit" class="btn primary-btn">
+                        <span>Shorten URL</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Snip URL Shortener. Built with Flask.</p>
+        </footer>
+    </main>
+</body>
+</html>
